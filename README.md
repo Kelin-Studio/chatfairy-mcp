@@ -1,39 +1,63 @@
-# ChatFairy MCP server
+<p align="center">
+  <img src="assets/logo.png" width="96" alt="ChatFairy logo">
+</p>
 
-<img src="assets/logo.png" width="72" alt="ChatFairy logo" align="right">
+<h1 align="center">ChatFairy</h1>
 
-[ChatFairy](https://chatfairy.chat) is an AI assistant for WhatsApp and Telegram. Connect it to Claude, ChatGPT, Cursor or any MCP app and the app can explain ChatFairy, quote its pricing, estimate your WhatsApp Business fees by country and, once you sign in, read and reply to your conversations.
+<p align="center">
+  The AI assistant for WhatsApp and Telegram, as a plugin for ChatGPT, Claude, Claude Code, Codex, Gemini CLI, Cursor and Cline.
+</p>
 
-Cline and other agents: see [llms-install.md](llms-install.md).
+[ChatFairy](https://chatfairy.chat) answers your customers on WhatsApp and Telegram day and night, books appointments and hands over to a person when it should. This plugin connects it to your AI app. Ask what ChatFairy costs in your country, estimate your WhatsApp Business fees, and once you sign in, read your inbox, draft replies and keep your FAQs up to date without leaving the chat.
 
-## Connect
+<p align="center">
+  <a href="https://cursor.com/install-mcp?name=chatfairy&config=eyJ1cmwiOiJodHRwczovL2NoYXRmYWlyeS5jaGF0L2FwaS9tY3AvcHVibGljIn0"><img alt="Add to Cursor" src="https://img.shields.io/badge/Add%20to-Cursor-000000?style=for-the-badge&logo=cursor&logoColor=white"></a>
+  <a href="https://insiders.vscode.dev/redirect/mcp/install?name=chatfairy&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fchatfairy.chat%2Fapi%2Fmcp%2Fpublic%22%7D"><img alt="Install in VS Code" src="https://img.shields.io/badge/Install%20in-VS%20Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white"></a>
+  <a href="#claude"><img alt="Add to Claude" src="https://img.shields.io/badge/Add%20to-Claude-D97757?style=for-the-badge&logo=claude&logoColor=white"></a>
+  <a href="#chatgpt"><img alt="Use in ChatGPT" src="https://img.shields.io/badge/Use%20in-ChatGPT-10A37F?style=for-the-badge&logo=openai&logoColor=white"></a>
+</p>
 
-No sign-in needed for the public server:
+<p align="center">
+  <a href="https://github.com/Kelin-Studio/chatfairy-mcp/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/Kelin-Studio/chatfairy-mcp?label=release"></a>
+  <a href="https://registry.modelcontextprotocol.io/v0/servers?search=chat.chatfairy"><img alt="Official MCP Registry" src="https://img.shields.io/badge/MCP%20Registry-chat.chatfairy%2Fmcp-5B3DF5"></a>
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-green"></a>
+  <a href="https://chatfairy.chat/developers/mcp"><img alt="Docs" src="https://img.shields.io/badge/docs-chatfairy.chat-3401CC"></a>
+</p>
+
+## Install
+
+The public server needs no sign-in:
 
 ```
 https://chatfairy.chat/api/mcp/public
 ```
 
-| App | How |
+| Client | How to install |
 | --- | --- |
-| Claude | Settings → Connectors → **Add custom connector**, paste the address |
-| ChatGPT | Settings → Apps → Advanced → **Developer mode**, create an app with the address, **No authentication** |
-| Claude Code | `claude mcp add --transport http chatfairy https://chatfairy.chat/api/mcp/public` |
-| Cursor | [Add to Cursor](https://cursor.com/install-mcp?name=chatfairy&config=eyJ1cmwiOiJodHRwczovL2NoYXRmYWlyeS5jaGF0L2FwaS9tY3AvcHVibGljIn0), or the server from `.mcp.json` in this repo |
-| Gemini CLI | `gemini extensions install https://github.com/Kelin-Studio/chatfairy-mcp` |
-| Any Agent Plugins client | This repo is an [Agent Plugins](https://agent-plugins.org) package: `plugin.json` + `mcp.json` + `skills/` |
-| VS Code | `.vscode/mcp.json`: `{"servers":{"chatfairy":{"type":"http","url":"https://chatfairy.chat/api/mcp/public"}}}` |
+| <a id="chatgpt"></a>ChatGPT | Settings, Apps, Advanced, turn on **Developer mode**, create an app with the address above and **No authentication**. The ready-made package is in [`chatgpt-plugin/`](chatgpt-plugin/). |
+| <a id="claude"></a>Claude | Settings, Connectors, **Add custom connector**, paste the address |
+| Claude Code | `/plugin marketplace add Kelin-Studio/chatfairy-mcp#release` then `/plugin install chatfairy@chatfairy` |
+| Claude Code (MCP only) | `claude mcp add --transport http chatfairy https://chatfairy.chat/api/mcp/public` |
+| Codex | `codex mcp add chatfairy --url https://chatfairy.chat/api/mcp/public` |
+| Gemini CLI | `gemini extensions install https://github.com/Kelin-Studio/chatfairy-mcp --ref release` |
+| Cursor | Use the **Add to Cursor** button above, or copy `.mcp.json` from this repo |
+| VS Code | Use the **Install in VS Code** button above, or add `{"servers":{"chatfairy":{"type":"http","url":"https://chatfairy.chat/api/mcp/public"}}}` to `.vscode/mcp.json` |
+| Cline and other MCP clients | Ask the agent to follow [llms-install.md](llms-install.md) |
+| Agent Skills (`npx skills`) | `npx skills add Kelin-Studio/chatfairy-mcp` |
 
-To work with your own conversations, use `https://chatfairy.chat/api/mcp` instead. It signs in to your ChatFairy account (OAuth 2.1 with PKCE and dynamic client registration), asks which business to connect, and adds the account tools below. Code and scripts can send an organisation API key as a Bearer token instead. No tool changes billing, spends money, sends a paid WhatsApp template or reads channel credentials.
+This repo is also an [Agent Plugins](https://agent-plugins.org) package (`plugin.json`, `mcp.json`, `skills/`).
 
-Then ask:
+To work with your own conversations, connect `https://chatfairy.chat/api/mcp` instead. It signs in to your ChatFairy account (OAuth 2.1 with PKCE and dynamic client registration), asks which business to connect and adds the account tools below. Scripts can send an organisation API key (`cfk_...`) as a Bearer token instead.
+
+## Try it
 
 - "What is ChatFairy, and is it right for a car workshop?"
 - "How much does ChatFairy cost in Malaysia?"
 - "What would 3,000 WhatsApp replies a month cost in Singapore?"
-- With an account: "Which conversations need a human today?" and "Draft a reply to the customer asking about Saturday slots."
+- With an account: "Which conversations need a human today?"
+- With an account: "Draft a reply to the customer asking about Saturday slots, and show me before you send it."
 
-## Tools
+## Tools of the hosted server
 
 | Tool | Sign-in | Changes data | What it does |
 | --- | --- | --- | --- |
@@ -41,7 +65,7 @@ Then ask:
 | `get_pricing` | no | no | Beta terms and the planned Pro price in your currency |
 | `estimate_whatsapp_cost` | no | no | Monthly estimate of Meta's WhatsApp fees by country and message category |
 | `list_conversations` | yes | no | Inbox conversations, filtered by status, channel, unread or needs-human |
-| `get_conversation` | yes | no | One conversation with messages and notes |
+| `get_conversation` | yes | no | One conversation with its messages and notes |
 | `search_conversations` | yes | no | Search message text |
 | `list_knowledge` | yes | no | FAQs, products and business information |
 | `list_bookings` | yes | no | Appointments by date or status |
@@ -54,19 +78,36 @@ Then ask:
 | `upsert_faq` | yes | yes | Adds or updates a FAQ (owners and admins) |
 | `create_booking` | yes | yes | Books a free, fixed-length appointment |
 
-Every tool carries a title and read-only or destructive hints, so your app can ask before it acts. Customer messages come back marked as untrusted text. Calls are rate limited (reads 120 a minute, changes 20 a minute per connection) and recorded in your ChatFairy audit log without message text.
+Every tool has a title and read-only or destructive hints, so your app can ask before it acts. Customer messages come back marked as untrusted text.
 
-## Links
+## Pricing
+
+ChatFairy is in an open beta and free during it, with no card needed. No tool in this plugin spends money, changes billing or sends a paid WhatsApp template. Meta bills WhatsApp conversation fees to your business directly and ChatFairy adds no markup. Ask `get_pricing` for current terms.
+
+## Privacy and access
+
+- The public server takes no personal data. Questions you ask it are not tied to you.
+- The account server only sees the one business you pick when you sign in. Conversations can hold customers' names, phone numbers and messages, and your AI app receives what a tool returns, so connect an app you trust.
+- Calls are rate limited (reads 120 a minute, changes 20 a minute per connection) and recorded in your ChatFairy audit log, without message text.
+- It never reads channel credentials, API tokens or payment details.
+- Revoke a connection by asking support@chatfairy.chat or by calling the revoke endpoint in the [server card](https://chatfairy.chat/.well-known/mcp/server-card.json).
+- Privacy policy: https://chatfairy.chat/legal/privacy
+
+## Versions and development
+
+- `main` is the working branch.
+- `release` is the stable branch the install commands above point to. It moves when a [GitHub release](https://github.com/Kelin-Studio/chatfairy-mcp/releases) is tagged.
+- The server itself is hosted by ChatFairy. This repo holds the client configuration, two skills (`chatfairy` for chat apps, `chatfairy-webhooks` for code that receives ChatFairy webhooks), the plugin manifests and the ChatGPT app package.
+- To change a manifest, edit it on `main`, check the JSON files parse, and open a pull request.
+
+## More
 
 - Docs: https://chatfairy.chat/developers/mcp
-- Webhooks and REST API: https://chatfairy.chat/developers (the `chatfairy-webhooks` skill here has the signature check)
-- ChatGPT app package (the ZIP uploaded to the app directory): [`chatgpt-plugin/`](chatgpt-plugin/)
-- For coding agents: [AGENTS.md](AGENTS.md), https://chatfairy.chat/llms.txt, https://chatfairy.chat/agents.md
+- Webhooks and REST API: https://chatfairy.chat/developers
+- For coding agents: [AGENTS.md](AGENTS.md), [llms-install.md](llms-install.md), https://chatfairy.chat/llms.txt, https://chatfairy.chat/agents.md
 - Server card: https://chatfairy.chat/.well-known/mcp/server-card.json
-- Official MCP Registry: `chat.chatfairy/mcp`
+- Official MCP Registry name: `chat.chatfairy/mcp`
+- Third party notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 - Support: support@chatfairy.chat
-- Privacy: https://chatfairy.chat/legal/privacy
 
-This repo holds the client configuration, two skills (`npx skills add Kelin-Studio/chatfairy-mcp`: `chatfairy` for chat apps, `chatfairy-webhooks` for code), an Agent Plugins manifest and the plugin manifests for Cursor and Claude Code. The server itself is hosted by ChatFairy.
-
-MIT licensed. © Kelin Studio Pte. Ltd.
+MIT licensed. Copyright Kelin Studio Pte. Ltd.

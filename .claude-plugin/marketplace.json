@@ -1,0 +1,20 @@
+{
+  "name": "chatfairy",
+  "owner": {
+    "name": "Kelin Studio",
+    "email": "support@chatfairy.chat"
+  },
+  "metadata": {
+    "description": "ChatFairy, the AI assistant for WhatsApp and Telegram, as a Claude Code plugin."
+  },
+  "plugins": [
+    {
+      "name": "chatfairy",
+      "source": "./",
+      "description": "Explain ChatFairy, quote pricing, estimate WhatsApp Business fees, and with an account read and reply to your conversations.",
+      "version": "1.0.0",
+      "category": "business",
+      "homepage": "https://chatfairy.chat/developers/mcp"
+    }
+  ]
+}
