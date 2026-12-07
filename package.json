@@ -1,0 +1,10 @@
+{
+  "name": "chatfairy-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ChatFairy in any MCP app: pricing, WhatsApp fee estimates and, with an account, your WhatsApp and Telegram inbox. Remote server.",
+  "homepage": "https://chatfairy.chat/developers/mcp",
+  "repository": "https://github.com/Kelin-Studio/chatfairy-mcp",
+  "license": "MIT",
+  "author": "Kelin Studio <support@chatfairy.chat>"
+}

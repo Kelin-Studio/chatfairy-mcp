@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "chatfairy",
+  "version": "1.0.0",
+  "description": "Explain ChatFairy, quote its pricing and estimate WhatsApp Business fees by country, and with a ChatFairy account read and reply to your WhatsApp and Telegram conversations. Bundles the ChatFairy MCP server (remote) and two skills.",
+  "author": {
+    "name": "Kelin Studio Pte. Ltd.",
+    "email": "support@chatfairy.chat",
+    "url": "https://chatfairy.chat"
+  },
+  "homepage": "https://chatfairy.chat/developers/mcp",
+  "repository": "https://github.com/Kelin-Studio/chatfairy-mcp",
+  "license": "MIT",
+  "keywords": ["whatsapp", "telegram", "chatbot", "customer-support", "inbox", "bookings", "whatsapp-business-api", "mcp"],
+  "extensions": {
+    "chat.chatfairy": {
+      "mcp": {
+        "public": "https://chatfairy.chat/api/mcp/public",
+        "account": "https://chatfairy.chat/api/mcp",
+        "docs": "https://chatfairy.chat/developers/mcp",
+        "serverCard": "https://chatfairy.chat/.well-known/mcp/server-card.json"
+      },
+      "llms": "https://chatfairy.chat/llms.txt",
+      "agents": "https://chatfairy.chat/agents.md"
+    }
+  }
+}

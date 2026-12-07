@@ -1,0 +1,14 @@
+{
+  "name": "chatfairy",
+  "version": "1.0.0",
+  "description": "ChatFairy for WhatsApp and Telegram: explain the product, estimate WhatsApp fees, and with an account read and reply to your conversations.",
+  "author": {
+    "name": "Kelin Studio",
+    "email": "support@chatfairy.chat",
+    "url": "https://chatfairy.chat"
+  },
+  "homepage": "https://chatfairy.chat/developers/mcp",
+  "repository": "https://github.com/Kelin-Studio/chatfairy-mcp",
+  "license": "MIT",
+  "keywords": ["whatsapp", "telegram", "chatbot", "customer support", "inbox", "bookings"]
+}

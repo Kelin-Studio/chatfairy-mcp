@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "chatfairy": {
+      "type": "http",
+      "url": "https://chatfairy.chat/api/mcp/public"
+    }
+  }
+}

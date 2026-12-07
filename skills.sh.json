@@ -1,0 +1,11 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "ChatFairy",
+      "description": "ChatFairy, the AI assistant for WhatsApp and Telegram, over MCP and with signed webhooks.",
+      "skills": ["chatfairy", "chatfairy-webhooks"]
+    }
+  ]
+}

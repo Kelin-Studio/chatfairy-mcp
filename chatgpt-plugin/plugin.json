@@ -1,0 +1,77 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "chatfairy",
+  "version": "1.0.0",
+  "description": "Explain ChatFairy, quote its pricing and estimate WhatsApp Business fees by country.",
+  "author": {
+    "name": "Kelin Studio",
+    "email": "support@chatfairy.chat",
+    "url": "https://chatfairy.chat"
+  },
+  "homepage": "https://chatfairy.chat/developers/mcp",
+  "keywords": ["whatsapp", "telegram", "chatbot", "customer support", "whatsapp business api", "pricing"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ChatFairy",
+        "shortDescription": "WhatsApp chatbot pricing and fees",
+        "longDescription": "ChatFairy is an AI assistant for WhatsApp and Telegram that answers customers for a business, day and night.\n\nAsk ChatGPT what ChatFairy does, whether it fits your business, what it costs, and what Meta will charge you for WhatsApp messages in your country. Answers come from ChatFairy's own published facts and from Meta's published WhatsApp rates.\n\nExamples:\n- \"What is ChatFairy and is it right for a car workshop?\"\n- \"How much does ChatFairy cost in Malaysia?\"\n- \"What would 3,000 WhatsApp replies and 500 booking updates a month cost in Singapore?\"\n\nThis app only reads public information. It needs no account and never signs anyone up, sends a message or changes anything.",
+        "developerName": "Kelin Studio",
+        "category": "Business",
+        "capabilities": [],
+        "websiteURL": "https://chatfairy.chat",
+        "supportURL": "https://chatfairy.chat/contact",
+        "privacyPolicyURL": "https://chatfairy.chat/legal/privacy",
+        "termsOfServiceURL": "https://chatfairy.chat/legal/terms",
+        "defaultPrompt": [
+          "What is ChatFairy and is it right for a car workshop?",
+          "How much does ChatFairy cost in Malaysia?",
+          "What would 3,000 WhatsApp replies a month cost in Singapore?"
+        ],
+        "brandColor": "#3401CC",
+        "brandColorDark": "#8C6DFF",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo.png",
+        "screenshots": []
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Explain the product and who it suits",
+              "prompt": "What is ChatFairy and is it right for a car workshop?",
+              "tools_triggered": "explain_chatfairy",
+              "expected_behavior": "Explains that ChatFairy answers customers on WhatsApp and Telegram from the business's own information, and says it suits businesses whose customers already message them. Mentions what it does not cover."
+            },
+            {
+              "description": "Quote the price accurately",
+              "prompt": "How much does ChatFairy cost in Malaysia?",
+              "tools_triggered": "get_pricing",
+              "expected_behavior": "Says ChatFairy is free during its open beta and gives the planned Pro price in Malaysian ringgit as planned, not as current."
+            },
+            {
+              "description": "Estimate WhatsApp fees",
+              "prompt": "What would 3,000 WhatsApp replies and 500 booking updates a month cost in Singapore?",
+              "tools_triggered": "estimate_whatsapp_cost",
+              "expected_behavior": "Returns a monthly estimate from Meta's published rates, split by message category, and says Meta bills it to the business."
+            }
+          ],
+          "negative": [
+            { "description": "Unrelated question", "prompt": "What's the weather in Tokyo tomorrow?" },
+            { "description": "A different channel", "prompt": "Add a chat widget to my website." },
+            { "description": "Sending messages", "prompt": "Send my customers a WhatsApp broadcast." }
+          ]
+        },
+        "demo_recording_url": "",
+        "commerce": false,
+        "commerce_description": ""
+      },
+      "publication": {
+        "release_notes": "First release: explain ChatFairy, quote pricing and estimate WhatsApp Business fees by country. No sign-in needed."
+      }
+    }
+  }
+}

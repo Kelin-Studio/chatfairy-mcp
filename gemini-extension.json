@@ -1,0 +1,11 @@
+{
+  "name": "chatfairy",
+  "version": "1.0.0",
+  "description": "Explain ChatFairy, quote its pricing and estimate WhatsApp Business fees by country. No sign-in.",
+  "mcpServers": {
+    "chatfairy": {
+      "httpUrl": "https://chatfairy.chat/api/mcp/public"
+    }
+  },
+  "contextFileName": "skills/chatfairy/SKILL.md"
+}
