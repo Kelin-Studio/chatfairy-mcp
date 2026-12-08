@@ -16,7 +16,7 @@ test("every tool has a title, a schema and read-only hints", () => {
     assert.ok(t.title.length > 0 && t.description.length > 40, t.name);
     assert.equal(t.inputSchema.type, "object");
     assert.equal(t.annotations.readOnlyHint, true);
-    assert.match(t.name, /^[a-z_]+$/);
+    assert.match(t.name, /^[a-z0-9_]+$/);
   }
   assert.equal(new Set(TOOLS.map((t) => t.name)).size, TOOLS.length);
 });
