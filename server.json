@@ -3,7 +3,7 @@
   "name": "chat.chatfairy/mcp",
   "title": "ChatFairy",
   "description": "ChatFairy for WhatsApp and Telegram: pricing, WhatsApp fee estimates, and with an account, your inbox.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "websiteUrl": "https://chatfairy.chat/developers/mcp",
   "repository": {
     "url": "https://github.com/Kelin-Studio/chatfairy-mcp",

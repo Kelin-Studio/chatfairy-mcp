@@ -167,7 +167,7 @@ test("convert_faq_to_knowledge: too long answers are skipped, not cut", () => {
 test("server: initialize, list, call, notification, errors", () => {
   assert.equal((handle({ jsonrpc: "2.0", id: 1, method: "initialize" })!.result as any).serverInfo.name, "chatfairy-free-tools");
   const list = handle({ jsonrpc: "2.0", id: 2, method: "tools/list" })!.result as any;
-  assert.equal(list.tools.length, 6);
+  assert.equal(list.tools.length, 32);
   assert.ok(list.tools.every((t: any) => t.run === undefined && t.title));
   const call = handle({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "make_whatsapp_link", arguments: { phone: "+6591234567" } } })!.result as any;
   assert.match(call.content[0].text, /wa\.me\/6591234567/);

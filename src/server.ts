@@ -1,7 +1,7 @@
 import { TOOLS } from "./tools/index.ts";
 import { ToolError } from "./types.ts";
 
-export const SERVER_INFO = { name: "chatfairy-free-tools", title: "ChatFairy free tools", version: "1.1.0" };
+export const SERVER_INFO = { name: "chatfairy-free-tools", title: "ChatFairy free tools", version: "1.2.0" };
 const PROTOCOL = "2025-06-18";
 
 type Request = { jsonrpc?: string; id?: string | number | null; method?: string; params?: Record<string, unknown> };

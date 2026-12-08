@@ -1,7 +1,7 @@
 {
   "name": "chatfairy-mcp",
-  "version": "1.1.0",
-  "description": "ChatFairy in any MCP app: free local WhatsApp tools (fee estimate, template check, webhook signatures, wa.me links, phone formatting, FAQ import) and the hosted ChatFairy server.",
+  "version": "1.2.0",
+  "description": "ChatFairy in any MCP app: 32 free local WhatsApp and Telegram tools (fees, templates, message building, webhooks, opening hours and slots, FAQ and knowledge base, redaction) and the hosted ChatFairy server.",
   "homepage": "https://chatfairy.chat/developers/mcp",
   "repository": {
     "type": "git",

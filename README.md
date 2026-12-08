@@ -59,21 +59,84 @@ To work with your own conversations, connect `https://chatfairy.chat/api/mcp` in
 
 ## Free tools (run locally, no account)
 
-Six small tools that run on your own machine. They need no account, make no network calls and never change anything, so they are safe to try. The source is in [`src/`](src/), one file per tool, with tests, so you or your agent can read it, change it or rebuild it.
+32 small tools that run on your own machine. They need no account, make no network calls and never change anything, so they are safe to try. They do not send, post or book anything: they work out the answer and hand it back. The source is in [`src/`](src/), one file per tool, with tests, so you or your agent can read it, change it or rebuild it.
 
 ```
 claude mcp add chatfairy-tools -- npx -y chatfairy-mcp
 npx -y chatfairy-mcp run estimate_whatsapp_cost '{"country":"SG","service_messages":3000}'
 ```
 
+**Cost**
+
 | Tool | What it does |
 | --- | --- |
 | `estimate_whatsapp_cost` | Monthly Meta fees for service, utility and marketing messages in Singapore, Malaysia, Hong Kong, Indonesia, India, the UK and North America. Counts the 1,000 free service messages per business number and volume tiers |
+| `compare_whatsapp_costs` | Prices one monthly volume in every market we have a rate card for and lists them cheapest first |
+
+**Templates and message building**
+
+| Tool | What it does |
+| --- | --- |
 | `validate_whatsapp_template` | Checks a message template against Meta's rules: name, variables, header, footer, buttons, length, authentication limits |
+| `build_template_send_payload` | Builds the Cloud API JSON that sends an approved template, with variables checked |
+| `build_interactive_message` | Builds reply buttons, a list or a link button, checked against Meta's limits |
+| `check_whatsapp_media` | Says whether an image, video, audio file, document or sticker fits WhatsApp's type and size limits |
+| `check_service_window` | Says whether the 24-hour window is still open for a free-form reply |
+
+**Formatting and splitting replies**
+
+| Tool | What it does |
+| --- | --- |
+| `markdown_to_whatsapp` | Rewrites Markdown from an AI reply into WhatsApp formatting |
+| `render_whatsapp_text` | Previews WhatsApp formatting as safe HTML or plain text |
+| `escape_telegram_text` | Escapes text for Telegram MarkdownV2 or HTML so `sendMessage` does not fail |
+| `split_long_message` | Splits a long reply into messages that fit, cutting at paragraphs and sentences |
+
+**Webhooks and incoming messages**
+
+| Tool | What it does |
+| --- | --- |
 | `verify_webhook_signature` | Checks a webhook signature for ChatFairy, Meta (`X-Hub-Signature-256`) or Standard Webhooks, including the replay window |
+| `sign_webhook_payload` | Makes the signature headers a sender would add, to test your own endpoint |
+| `answer_meta_webhook_challenge` | Works out the reply Meta's first webhook check needs |
+| `parse_whatsapp_webhook` | Flattens Meta's nested webhook JSON into messages and delivery statuses |
+| `parse_telegram_update` | Flattens a Telegram update into chat, sender, text, command and button press |
+
+**Links and phone numbers**
+
+| Tool | What it does |
+| --- | --- |
 | `make_whatsapp_link` | Builds a `wa.me` click-to-chat link with a ready message |
+| `make_telegram_link` | Builds a `t.me` link to your bot, with a `/start` payload to track where people came from |
 | `format_phone_e164` | Turns a phone number as people type it into `+6591234567` form, for 19 countries |
+
+**Bookings and opening hours**
+
+| Tool | What it does |
+| --- | --- |
+| `check_business_hours` | Says whether a business is open now, or at a given time, and when it next opens |
+| `find_free_slots` | Lists bookable start times in a day from hours, appointment length and existing bookings |
+| `make_ics_event` | Makes an `.ics` calendar file for a booking |
+| `make_calendar_links` | Makes Google Calendar and Outlook "add to calendar" links |
+| `convert_timezone` | Shows one moment in several time zones, with daylight saving |
+
+**Knowledge base**
+
+| Tool | What it does |
+| --- | --- |
 | `convert_faq_to_knowledge` | Turns a CSV or Markdown FAQ list into entries ready for ChatFairy, and reports rows it skipped |
+| `faq_to_jsonld` | Turns FAQ pairs into schema.org FAQPage JSON-LD for your website |
+| `find_duplicate_faqs` | Finds questions that ask the same thing so you can merge them |
+| `chunk_knowledge_text` | Splits a long document into pieces for a knowledge base, keeping headings |
+| `estimate_tokens` | Estimates how many AI model tokens a text uses |
+
+**Safety and compliance**
+
+| Tool | What it does |
+| --- | --- |
+| `redact_personal_data` | Hides emails, phone numbers, valid card numbers and valid Singapore NRIC or FIN numbers before text goes to a model or a log |
+| `scan_prompt_injection` | Flags messages that try to hijack an AI assistant |
+| `detect_opt_out` | Spots STOP or START requests (English, Chinese, Malay and more) before you send marketing |
 
 Also available as the skill [`chatfairy-tools`](skills/chatfairy-tools/SKILL.md). To run from a clone: `npm install`, `npm test`, `npm run build`, then `node dist/cli.js list`. [AGENTS.md](AGENTS.md) explains how to rebuild any tool.
 

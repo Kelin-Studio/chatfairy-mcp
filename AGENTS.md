@@ -6,7 +6,7 @@ Instructions for AI coding agents (Claude Code, Codex, Cursor, Windsurf, Copilot
 
 Two things in one package:
 
-1. **Free local tools** in `src/`: six small tools that run on your machine with no account and no network. They ship as a stdio MCP server (`npx chatfairy-mcp`), a command line (`chatfairy-mcp run <tool> '<json>'`) and as skills that call the command line.
+1. **Free local tools** in `src/`: 32 small tools that run on your machine with no account and no network. They ship as a stdio MCP server (`npx chatfairy-mcp`), a command line (`chatfairy-mcp run <tool> '<json>'`) and as skills that call the command line.
 2. **Client configuration** for the hosted ChatFairy MCP servers, two skills and the plugin manifests. The servers are hosted by ChatFairy at `https://chatfairy.chat/api/mcp/public` (no sign-in) and `https://chatfairy.chat/api/mcp` (OAuth 2.1, the user's account). Nothing here runs those servers.
 
 ## Install, run, test
@@ -18,7 +18,7 @@ npm install
 npm run typecheck      # tsc, no emit
 npm test               # node:test, runs the .ts files directly
 npm run build          # writes dist/ (what npm publishes)
-node dist/cli.js list  # the six tools
+node dist/cli.js list  # the 32 tools
 node dist/cli.js run estimate_whatsapp_cost '{"country":"SG","service_messages":3000}'
 ```
 
@@ -28,7 +28,7 @@ node dist/cli.js run estimate_whatsapp_cost '{"country":"SG","service_messages":
 
 ```
 src/types.ts          Tool, ToolError, JsonSchema: the whole tool contract
-src/args.ts           str(), int(), oneOf(): the only input checking helpers
+src/args.ts           str(), int(), bool(), list(), instant(), oneOf(): the only input checking helpers
 src/server.ts         MCP over stdio (initialize, tools/list, tools/call), no SDK
 src/cli.ts            list, run, --version, or the stdio server
 src/data/             data only: whatsapp-rates.ts (rates and the date they were read)
