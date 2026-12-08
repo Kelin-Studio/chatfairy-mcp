@@ -5,7 +5,7 @@
     {
       "title": "ChatFairy",
       "description": "ChatFairy, the AI assistant for WhatsApp and Telegram, over MCP and with signed webhooks.",
-      "skills": ["chatfairy", "chatfairy-webhooks"]
+      "skills": ["chatfairy", "chatfairy-webhooks", "chatfairy-tools"]
     }
   ]
 }

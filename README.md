@@ -57,7 +57,27 @@ To work with your own conversations, connect `https://chatfairy.chat/api/mcp` in
 - With an account: "Which conversations need a human today?"
 - With an account: "Draft a reply to the customer asking about Saturday slots, and show me before you send it."
 
-## Tools of the hosted server
+## Free tools (run locally, no account)
+
+Six small tools that run on your own machine. They need no account, make no network calls and never change anything, so they are safe to try. The source is in [`src/`](src/), one file per tool, with tests, so you or your agent can read it, change it or rebuild it.
+
+```
+claude mcp add chatfairy-tools -- npx -y chatfairy-mcp
+npx -y chatfairy-mcp run estimate_whatsapp_cost '{"country":"SG","service_messages":3000}'
+```
+
+| Tool | What it does |
+| --- | --- |
+| `estimate_whatsapp_cost` | Monthly Meta fees for service, utility and marketing messages in Singapore, Malaysia, Hong Kong, Indonesia, India, the UK and North America. Counts the 1,000 free service messages per business number and volume tiers |
+| `validate_whatsapp_template` | Checks a message template against Meta's rules: name, variables, header, footer, buttons, length, authentication limits |
+| `verify_webhook_signature` | Checks a webhook signature for ChatFairy, Meta (`X-Hub-Signature-256`) or Standard Webhooks, including the replay window |
+| `make_whatsapp_link` | Builds a `wa.me` click-to-chat link with a ready message |
+| `format_phone_e164` | Turns a phone number as people type it into `+6591234567` form, for 19 countries |
+| `convert_faq_to_knowledge` | Turns a CSV or Markdown FAQ list into entries ready for ChatFairy, and reports rows it skipped |
+
+Also available as the skill [`chatfairy-tools`](skills/chatfairy-tools/SKILL.md). To run from a clone: `npm install`, `npm test`, `npm run build`, then `node dist/cli.js list`. [AGENTS.md](AGENTS.md) explains how to rebuild any tool.
+
+## Hosted tools (ChatFairy server)
 
 | Tool | Sign-in | Changes data | What it does |
 | --- | --- | --- | --- |
@@ -97,8 +117,8 @@ ChatFairy is in an open beta and free during it, with no card needed. No tool in
 
 - `main` is the working branch.
 - `release` is the stable branch the install commands above point to. It moves when a [GitHub release](https://github.com/Kelin-Studio/chatfairy-mcp/releases) is tagged.
-- The server itself is hosted by ChatFairy. This repo holds the client configuration, two skills (`chatfairy` for chat apps, `chatfairy-webhooks` for code that receives ChatFairy webhooks), the plugin manifests and the ChatGPT app package.
-- To change a manifest, edit it on `main`, check the JSON files parse, and open a pull request.
+- The hosted servers run at ChatFairy. This repo holds the free local tools (`src/`, with tests), the client configuration, three skills (`chatfairy` for chat apps, `chatfairy-webhooks` for code that receives ChatFairy webhooks, `chatfairy-tools` for the free tools), the plugin manifests and the ChatGPT app package.
+- To change a tool or manifest, edit it on `main`, run `npm test`, and open a pull request. See [AGENTS.md](AGENTS.md).
 
 ## More
 

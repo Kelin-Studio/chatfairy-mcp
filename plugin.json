@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "chatfairy",
-  "version": "1.0.0",
-  "description": "Explain ChatFairy, quote its pricing and estimate WhatsApp Business fees by country, and with a ChatFairy account read and reply to your WhatsApp and Telegram conversations. Bundles the ChatFairy MCP server (remote) and two skills.",
+  "version": "1.1.0",
+  "description": "Explain ChatFairy, quote its pricing and estimate WhatsApp Business fees by country, and with a ChatFairy account read and reply to your WhatsApp and Telegram conversations. Bundles the ChatFairy MCP server (remote) and three skills.",
   "author": {
     "name": "Kelin Studio Pte. Ltd.",
     "email": "support@chatfairy.chat",

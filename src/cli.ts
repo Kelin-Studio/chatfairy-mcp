@@ -18,7 +18,14 @@ if (command === undefined) {
   for (const t of TOOLS) console.log(`${t.name}\t${t.title}`);
 } else if (command === "run" && name) {
   const raw = json ?? (process.stdin.isTTY ? "{}" : readFileSync(0, "utf8") || "{}");
-  const result = callTool(name, JSON.parse(raw));
+  let args: Record<string, unknown>;
+  try {
+    args = JSON.parse(raw);
+  } catch {
+    console.error(`The arguments are not valid JSON: ${raw.slice(0, 80)}`);
+    process.exit(1);
+  }
+  const result = callTool(name, args);
   console.log(result.content[0]!.text);
   process.exitCode = result.isError ? 1 : 0;
 } else if (command === "--version" || command === "-v") {
