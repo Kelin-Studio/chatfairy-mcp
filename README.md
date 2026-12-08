@@ -20,6 +20,7 @@
 <p align="center">
   <a href="https://github.com/Kelin-Studio/chatfairy-mcp/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/Kelin-Studio/chatfairy-mcp?label=release"></a>
   <a href="https://registry.modelcontextprotocol.io/v0/servers?search=chat.chatfairy"><img alt="Official MCP Registry" src="https://img.shields.io/badge/MCP%20Registry-chat.chatfairy%2Fmcp-5B3DF5"></a>
+  <a href="https://glama.ai/mcp/servers/Kelin-Studio/chatfairy-mcp"><img alt="Glama score" src="https://glama.ai/mcp/servers/Kelin-Studio/chatfairy-mcp/badges/score.svg" height="20"></a>
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-green"></a>
   <a href="https://chatfairy.chat/developers/mcp"><img alt="Docs" src="https://img.shields.io/badge/docs-chatfairy.chat-3401CC"></a>
 </p>
