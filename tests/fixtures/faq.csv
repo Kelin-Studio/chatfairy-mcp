@@ -1,0 +1,5 @@
+question,answer,category
+What are your opening hours?,"We open 9am to 6pm, Monday to Saturday.",Hours
+Do you take walk-ins?,"Yes, but booking is faster. Reply ""book"" to start.",Booking
+what are your opening hours,Duplicate of the first row.,Hours
+Where are you?,,Location

@@ -1,10 +1,32 @@
 {
   "name": "chatfairy-mcp",
-  "version": "1.0.0",
-  "private": true,
-  "description": "ChatFairy in any MCP app: pricing, WhatsApp fee estimates and, with an account, your WhatsApp and Telegram inbox. Remote server.",
+  "version": "1.1.0",
+  "description": "ChatFairy in any MCP app: free local WhatsApp tools (fee estimate, template check, webhook signatures, wa.me links, phone formatting, FAQ import) and the hosted ChatFairy server.",
   "homepage": "https://chatfairy.chat/developers/mcp",
-  "repository": "https://github.com/Kelin-Studio/chatfairy-mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kelin-Studio/chatfairy-mcp.git"
+  },
   "license": "MIT",
-  "author": "Kelin Studio <support@chatfairy.chat>"
+  "author": "Kelin Studio <support@chatfairy.chat>",
+  "type": "module",
+  "bin": {
+    "chatfairy-mcp": "dist/cli.js"
+  },
+  "files": ["dist", "skills", "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md"],
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node -e \"require('fs').chmodSync('dist/cli.js',0o755)\"",
+    "typecheck": "tsc",
+    "test": "node --experimental-strip-types --test tests/",
+    "prepublishOnly": "npm run typecheck && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  },
+  "mcpName": "chat.chatfairy/mcp",
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "whatsapp", "whatsapp-business-api", "chatbot", "telegram"]
 }
