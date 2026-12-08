@@ -9,7 +9,7 @@ export const compareWhatsappCosts: Tool = {
   name: "compare_whatsapp_costs",
   title: "Compare WhatsApp message cost across countries",
   description:
-    "Takes one monthly message volume and prices it in every market we have Meta's rate card for (Singapore, Malaysia, Hong Kong, Indonesia, India, United Kingdom, United States, Canada), cheapest first, each in its own currency. Use it to see where a campaign costs least. Meta's bill only. Runs on your machine.",
+    "Takes one monthly message volume and prices it in every market we have Meta's rate card for (Singapore, Malaysia, Hong Kong, Indonesia, India, United Kingdom, North America), cheapest first, each in its own currency. Use it to see where a campaign costs least. Meta's bill only. Runs on your machine.",
   inputSchema: {
     type: "object",
     properties: {

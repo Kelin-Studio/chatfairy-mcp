@@ -238,6 +238,6 @@ test("estimate_tokens", () => {
 
 test("compare_whatsapp_costs lists every market", () => {
   const { out } = run("compare_whatsapp_costs", { marketing_messages: 1000 });
-  assert.equal(out.markets.length, 8);
+  assert.equal(out.markets.length, 7);
   assert.ok(out.markets.every((m: any) => m.total_per_month > 0));
 });
